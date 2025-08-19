@@ -1,0 +1,59 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+{{ parent() }} - Catalogue
+{% endblock %}
+
+{% block body %}
+<h2>Catalogues</h2>
+
+    <section>
+    {% if page > 1 %}
+        <a href="{{ path('serie_list',{'page':page-1}) }}">Page précédente</a>&nbsp;
+    {% endif %}
+
+    {% if page < totalPages %}
+        <a href="{{ path('serie_list',{'page':page+1}) }}">Page suivante</a>&nbsp;
+    {% endif %}
+    </section>
+
+
+    <section class="series-list">
+        {% for serie in series %}
+            <a href="{{ path('serie_detail',{id : serie.id}) }}" }>
+                <img src="{{ asset('uploads/posters/series/' ~ serie.poster) }}" width="250px" alt="{{ 'Poster de ' ~ serie.name }}" loading="lazy">
+            </a>
+            {% else %}
+            <p>Pas de série</p>
+        {% endfor %}
+    </section>
+
+{#    <table >#}
+{#        <tr>#}
+{#            <th>Id</th>#}
+{#            <th>Nom</th>#}
+{#            <th>Status</th>#}
+{#            <th>Vote</th>#}
+{#            <th>Popularity</th>#}
+{#            <th>First air date</th>#}
+{#            <th>Last air date</th>#}
+{#        </tr>#}
+
+
+{#        {% for serie in series %}#}
+{#        <tr>#}
+{#            <td>{{ serie.id }}</td>#}
+{#            <td>{{ serie.name }}</td>#}
+{#            <td>{{ serie.status }}</td>#}
+{#            <td>{{ serie.vote }}</td>#}
+{#            <td>{{ serie.genre }}</td>#}
+{#            <td>{{ serie.popularity }}</td>#}
+{#            <td>{{ serie.firstAirDate|date('d/m/Y') }}</td>#}
+{#            <td>{{ serie.lastAirDate ?  serie.lastAirDate|date('d/m/Y'):'' }}</td>#}
+{#        </tr>#}
+{#        {% endfor %}#}
+{#    </table>#}
+
+
+
+{% endblock %}

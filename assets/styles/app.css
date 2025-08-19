@@ -1,3 +1,38 @@
 body {
-    background-color: skyblue;
+    background: linear-gradient(#000000, #132135);
+    background-attachment: fixed;
+    background-position: center center;
+    background-size: cover;    color: #EEE;
+    font-family: 'Roboto', sans-serif;
+    padding: 10px;
 }
+
+.arrondi{
+    border-radius: 25px;
+    width:200px;
+}
+
+nav ul{
+    display:flex;
+    flex-display: row;
+    gap:2em;
+    list-style: none;
+
+}
+
+nav li a{
+    text-decoration: none;
+    color:inherit;
+}
+
+table td,th{
+    border: 1px solid white;
+    border-collapse:  collapse;
+}
+
+.series-list{
+    display: grid;
+    grid-gap: 2em;
+    grid-template-columns: repeat(auto-fill,minmax(300px ,1fr));
+}
+
