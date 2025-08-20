@@ -44,14 +44,15 @@ final class SerieController extends AbstractController
 //        'status'=>'Returning',
 //        'genre'=>'Drama'
     ];
-        $series = $serieRepository->findBy(
-            $criterias,
-        [
-            'popularity'=>'DESC',
-        ],
-        $nbPerPage,
-        $offset,
-        );
+//        $series = $serieRepository->findBy(
+//            $criterias,
+//        [
+//            'popularity'=>'DESC',
+//        ],
+//        $nbPerPage,
+//        $offset,
+//        );
+        $series = $serieRepository->getSerieWithSeasons($nbPerPage,$offset);
 
         $total = $serieRepository->count($criterias);
         $totalPages = ceil($total/$nbPerPage);
@@ -107,6 +108,7 @@ public function listCustom(SerieRepository $serieRepository) : Response
 
 
                 $serie->setPoster($name);
+
             }
 
 
