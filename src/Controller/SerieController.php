@@ -12,9 +12,11 @@ use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Component\String\Slugger\SluggerInterface;
 
 #[Route('/serie', name: 'serie')]
+#[IsGranted('ROLE_USER')]
 final class SerieController extends AbstractController
 {
 //    #[Route('/serie', name: 'app_serie')]
@@ -90,6 +92,7 @@ public function listCustom(SerieRepository $serieRepository) : Response
 
 
     #[Route('/create',name:'_create')]
+    #[IsGranted("ROLE_ADMIN")]
     public function create(Request $request,EntityManagerInterface $em,SluggerInterface $slugger,ParameterBagInterface $parameterBag): Response
     {
         $serie = new Serie();
@@ -125,6 +128,7 @@ public function listCustom(SerieRepository $serieRepository) : Response
     }
 
     #[Route('/update/{id}',name:'_update',requirements: ['id'=>'\d+'])]
+    #[IsGranted("ROLE_ADMIN")]
     public function update(Serie $serie,Request $request,EntityManagerInterface $em, SluggerInterface $slugger,ParameterBagInterface $parameterBag): Response
     {
         $form = $this->createForm(SerieType::class,$serie);
@@ -162,6 +166,7 @@ public function listCustom(SerieRepository $serieRepository) : Response
     }
 
     #[Route('/delete/{id}', name: '_delete', requirements: ['id' => '\d+'])]
+    #[IsGranted("ROLE_ADMIN")]
     public function delete(Serie $serie, EntityManagerInterface $em, Request $request): Response
     {
         if ($this->isCsrfTokenValid('delete'.$serie->getId(), $request->get('token'))) {
